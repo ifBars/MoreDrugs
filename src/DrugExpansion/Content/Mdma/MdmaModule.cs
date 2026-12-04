@@ -335,14 +335,18 @@ internal sealed class MdmaModule : IDrugContentModule, IMixingCapability
             new ProductMixingProfileBuilder(productKind)
                 .WithMixerMap(ProductMixingMap.Cocaine)
                 .WithPropertyColorMixing()
+                // Version 3: mixes are priced natively from their effects instead of the
+                // source price plus a flat $10, so peers on version 2 would disagree.
                 .WithOutputFactoryCompatibility(
                     "ifbars.moredrugs:mixing/mdma",
-                    version: 2)
+                    version: 3)
                 .WithOutputFactory(input =>
                     new ProductMixingOutputDefinition(
                         input.MixName,
                         input.SourceKind,
-                        Math.Min(999f, input.SourcePrice + 10f)))
+                        MdmaEconomyPolicy.ClampMixPrice(
+                            input.CalculateNativeValue(
+                                MdmaEconomyPolicy.MixingBaseValue))))
                 .Build();
     }
 
