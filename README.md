@@ -60,7 +60,7 @@ simply to become mixable.
 
 ## Build
 
-For Schedule I **0.4.7f12**, use matching Mono/IL2CPP **S1API 3.2.4** DLLs and
+For Schedule I **0.4.7f12**, use matching Mono/IL2CPP **S1API 3.2.5** DLLs and
 S1MAPI **2.0.1** dependencies. Launch the updated IL2CPP game with MelonLoader once before
 building to regenerate its wrappers; older cached wrappers can still compile
 while referencing members removed from the installed game.

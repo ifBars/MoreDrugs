@@ -1,12 +1,18 @@
 # Changelog
 
-## Unreleased
+## 1.0.5 - 2026-12-03
 
 - Price MDMA mixes with the native product-value calculation, so each mixer's
   effects change the price instead of a flat $10 increase. An unmixed tablet
-  stays at $190. Requires S1API 3.2.4.
-- Known issue: on IL2CPP, mixed MDMA products and their recipes are lost on reload until
-  an S1API release includes ifBars/S1API#435.
+  stays at $190.
+- Require S1API 3.2.5, which keeps mixed MDMA products, their recipes and
+  items after a save reload on IL2CPP.
+
+## 1.0.4 - 2026-10-12
+
+- Fix Davey's precursor unlocks and the recommendation text for Safrole and
+  Methylamine.
+- Require S1MAPI 2.0.1.
 
 ## 1.0.3 - 2026-10-12
 
